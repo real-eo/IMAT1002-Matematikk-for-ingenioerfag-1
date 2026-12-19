@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematikk for ingeniørfag 1 (IMAT1002)</title>
+<style>
+:root{--bg:#fff;--bg2:#fff;--fg:#111;--mut:#666;--ln:#9aa1a9;--lk:#6b7480;--hl:#d4691a;--ok:#62b939;--pn:#f1f1ef;--up:#1a6fd4;--c0:#2a7ab0;--c1:#8e44ad;--c2:#1f9d7a;--c3:#b9770e;--c4:#c0392b;--c5:#5b6fd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15161a;--bg2:#1d1f25;--fg:#eee;--mut:#9a9a9a;--ln:#566;--lk:#8a94a0;--hl:#ff9a4d;--ok:#87ff4e;--pn:#202226;--up:#5aa2ff;--c0:#5aaee6;--c1:#c58be0;--c2:#4fd1a8;--c3:#e8b04a;--c4:#ff7b6b;--c5:#8f9ff0}}
+:root[data-theme="dark"]{--bg:#15161a;--bg2:#1d1f25;--fg:#eee;--mut:#9a9a9a;--ln:#566;--lk:#8a94a0;--hl:#ff9a4d;--ok:#87ff4e;--pn:#202226;--up:#5aa2ff;--c0:#5aaee6;--c1:#c58be0;--c2:#4fd1a8;--c3:#e8b04a;--c4:#ff7b6b;--c5:#8f9ff0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:52px 16px 4px;max-width:900px}
+h1{font:400 26px/1.1 Impact,"Arial Narrow Bold",sans-serif;letter-spacing:.5px;margin:0 0 6px}
+p{margin:4px 0;color:var(--mut)}
+.w{overflow:auto;padding:0 8px}
+svg{display:block;margin:0 auto;max-width:none}
+.t{stroke:var(--ln);stroke-width:1;opacity:.6}.t.dim{opacity:.08}
+.x{fill:none;stroke:var(--lk);stroke-width:1.3;opacity:.55}.x.hl{stroke:var(--hl);stroke-width:2.6;opacity:1}.x.dim{opacity:.06}
+.lb{font:600 11px system-ui,sans-serif;fill:var(--hl);paint-order:stroke;stroke:var(--bg);stroke-width:4px;text-anchor:middle;display:none}.lb.on{display:block}
+.n{cursor:pointer}.n rect{fill:var(--bg2);stroke:var(--cc);stroke-width:2}
+.n text{fill:var(--fg);font:11.5px system-ui,sans-serif;text-anchor:middle}
+.n.hub rect{fill:var(--cc)}.n.hub text{fill:#fff;font-weight:700;font-size:13px}
+.n.done rect{fill:var(--cc)}.n.done text{fill:#111}
+.n.nb rect{stroke:var(--hl);stroke-width:3.5}
+.n.me rect{stroke:var(--fg);stroke-width:4}.n.me.done rect{fill:color-mix(in srgb,var(--bg2) 45%,var(--ok))}
+.n.dim{opacity:.22}
+#p{position:sticky;bottom:0;background:var(--pn);border-top:1px solid var(--ln);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));font-size:13px}
+#p button{font:inherit;background:none;border:1px solid var(--ln);border-radius:12px;padding:1px 8px;margin:2px 3px 2px 0;color:var(--fg);cursor:pointer;text-align:left}
+#p .tt{font-weight:600;margin-bottom:3px}.r{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#p label{white-space:nowrap;cursor:pointer;font-weight:600}
+#p input{width:18px;height:18px;vertical-align:-4px;margin-right:4px;accent-color:var(--ok)}
+#zb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;display:flex;gap:4px;z-index:5}
+#zb button{font:600 14px system-ui,sans-serif;min-width:32px;height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer}
+#zb button.rs{background:#d33;border-color:#d33;color:#fff}
+
+:root{--sg:#e9ecf1;--er:#d33}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--sg:#262a33;--er:#ff6464}}
+:root[data-theme="dark"]{--sg:#262a33;--er:#ff6464}
+#p #pb,#p #fb,#p #df{padding:4px 14px;font-weight:600;white-space:nowrap;flex:none}
+#p #pb:hover,#p #fb:hover,#p #df:hover{background:var(--bg2)}
+#pr,#fc,#dp{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;background:var(--bg);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 52px) 16px calc(env(safe-area-inset-bottom,0px) + 24px);--cc:var(--c0)}
+#pr.on,#fc.on,#dp.on{display:flex}
+#px,#fx,#dx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;font:600 14px system-ui,sans-serif;height:32px;padding:0 12px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer}
+#pm,#fm,#dm{width:min(980px,100%);flex:1;display:flex;flex-direction:column}
+#seg,#fseg,#dseg{display:flex;border:2px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--sg)}
+.sg{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;min-height:44px;font:600 12.5px/1.25 system-ui,sans-serif;color:var(--cc);transition:background-color .25s,color .25s}
+.sg+.sg{border-left:1px solid var(--ln)}
+.sg.on{background:var(--cc);color:#fff}
+.sg .sh{display:none}
+@media(max-width:700px){.sg .lg{display:none}.sg .sh{display:inline}.sg{font-size:11.5px;padding:8px 2px}}
+#tp,#ftp{width:82%;box-sizing:border-box;margin:10px auto 0;padding:9px 16px;border-radius:14px;background:var(--cc);color:#fff;font:600 13.5px/1.3 system-ui,sans-serif;text-align:center;transition:background-color .25s}
+#mid,#fmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+#qq,#fqq{text-align:center;color:var(--cc);font:600 18px/1.35 system-ui,sans-serif;margin-bottom:22px;transition:color .25s}
+#qq a,#fqq a{color:inherit;text-decoration:none}#qq a:hover,#fqq a:hover{text-decoration:underline}
+#ta{position:relative;font:24px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;user-select:none;-webkit-user-select:none;cursor:text;overflow-wrap:anywhere}
+#ta i{font-style:normal;color:var(--mut);opacity:.5}
+#ta i.c{color:var(--fg);opacity:1}
+#ta i.e,#ta i.x{color:var(--er);opacity:1}
+#ta .w.bd{text-decoration:underline;text-decoration-color:var(--er);text-decoration-thickness:2px;text-underline-offset:4px}
+#cr{position:absolute;width:2px;border-radius:1px;background:var(--cc);pointer-events:none;animation:bk 1.06s step-end infinite}
+#cr.off{display:none}
+@keyframes bk{0%{opacity:1}50%{opacity:0}100%{opacity:1}}
+#cb{align-self:center;margin-top:36px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#cb button{height:32px;min-width:44px;padding:0 14px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;font:600 13px system-ui,sans-serif}
+#cb button.on{background:var(--cc);border-color:var(--cc);color:#fff}
+#cb svg{width:18px;height:18px;fill:currentColor}
+#tw{transition:filter .2s}#ta.hide #tw{filter:blur(9px)}
+#ti{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;resize:none;font-size:16px}
+#fmid{justify-content:flex-start;padding:14px 0}#ftp{display:none}
+#fseg .sg{cursor:pointer;user-select:none}#fseg .sg:not(.sel){color:#555;background:color-mix(in srgb,#555 14%,transparent)}#fseg .sg.sel:not(.on){background:color-mix(in srgb,var(--cc) 14%,transparent)}
+#fqq{margin:38px 0 30px;font-size:20px}.fcd span{display:block;width:100%}#fqq,.fcd{transition:transform .2s,opacity .2s}#fqq.gone{opacity:0;transform:scale(.9)}
+#fgrid{display:grid;gap:6px;width:100%;height:max(320px,calc(100vh - 400px));margin:0 auto;animation:fi .15s}@keyframes fi{from{opacity:0}to{opacity:1}}
+.fcd{background:#fff;color:#000;border:1px solid var(--ln);border-radius:8px;padding:8px 11px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;line-height:1.2;overflow-wrap:anywhere}
+.fcd:hover{box-shadow:0 0 0 2px var(--cc)}.fcd.bad{background:#f6c8c8;opacity:.55;cursor:default;box-shadow:none}.fcd.fade{opacity:.3;cursor:default}.fcd.good{background:#dff5d2;box-shadow:0 0 0 4px var(--ok);opacity:1}.fcd.gone{transform:scale(.4);opacity:0}
+#fctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:14px;font:600 13px system-ui,sans-serif;color:var(--fg)}
+#fctl button{height:30px;min-width:34px;padding:0 12px;border:1px solid var(--ln);border-radius:15px;background:var(--pn);color:var(--fg);cursor:pointer;font:600 13px system-ui,sans-serif}#fctl button.on{background:var(--cc);border-color:var(--cc);color:#fff}
+#dseg .sg{cursor:pointer;user-select:none}#dseg .sg.sel{background:color-mix(in srgb,var(--cc) 14%,transparent)}#dseg .sg:not(.sel){color:#555;background:color-mix(in srgb,#555 14%,transparent)}
+#dtl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:26px 0 6px}
+#dtl{position:relative;height:32px}#dsp{display:none}#dgr{position:absolute;right:0;top:0;display:flex;align-items:center;gap:8px}#dct{white-space:nowrap}@media(max-width:760px){#dtl{height:auto}#dtl>*{position:static!important;transform:none!important}#dsp{display:none}}#dtl input{position:absolute;left:0;top:0;width:260px;box-sizing:border-box;height:32px;border:1px solid var(--ln);border-radius:16px;padding:0 14px;background:var(--pn);color:var(--fg);font:14px system-ui,sans-serif}
+#dtl button{height:32px;padding:0 14px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);cursor:pointer;font:600 13px system-ui,sans-serif}#dtl button.on{background:var(--fg);border-color:var(--fg);color:var(--bg)}#dct{font:600 13px system-ui,sans-serif;color:var(--mut)}
+.dpt{margin:26px 0 0}.dpt h2{margin:0 0 12px;padding:10px 18px;border-radius:14px;background:var(--cc);color:#fff;font:700 15px/1.3 system-ui,sans-serif}
+.dsb{margin:0 0 20px;border-left:4px solid var(--cc);padding:1px 0 1px 14px}.dsb h3{margin:12px 0 10px;color:var(--cc);font:700 14.5px/1.3 system-ui,sans-serif}
+.di{padding:10px 14px;margin:0 0 8px;border:1px solid var(--ln);border-radius:10px;background:var(--pn)}.dq{color:var(--cc);font:600 15px/1.35 system-ui,sans-serif}.da{margin-top:4px;color:var(--fg);font:14.5px/1.55 system-ui,sans-serif}
+.dq a{color:inherit;text-decoration:none}.dq a:hover{text-decoration:underline}.dg{margin-left:8px;padding:1px 8px;border-radius:9px;background:var(--cc);color:#fff;font:600 11px system-ui,sans-serif;vertical-align:1px}
+#fo,#di2{display:none}
+:root{--c6:#c0397a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--c6:#ff8fc0}}
+:root[data-theme="dark"]{--c6:#ff8fc0}
+
+:root{--c6:#c0397a;--dn:#d4691a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--dn:#ff9a4d}}
+:root[data-theme="dark"]{--dn:#ff9a4d}
+#p details{margin:3px 0}#p summary{cursor:pointer;color:var(--mut)}
+.n circle{fill:var(--bg2);stroke:var(--cc);stroke-width:3}
+.n .i{font:600 11px system-ui,sans-serif}.n .l{font:11px system-ui,sans-serif}
+.n.me circle{stroke:var(--fg);stroke-width:4}
+.n.up circle,.n.up rect{stroke:var(--up);stroke-width:3.5}
+.n.dn circle,.n.dn rect{stroke:var(--dn);stroke-width:3.5}
+.n.done circle,.n.done rect{fill:var(--cc)}
+.n.done text{fill:#fff}
+.n.me.done circle,.n.me.done rect{fill:color-mix(in srgb,var(--bg2) 45%,var(--cc))}
+.n.me.done text{fill:var(--fg)}
+.n.ft{opacity:.15}
+.gl{fill:var(--cc);font-size:13px}
+.e{stroke:var(--ln);stroke-width:1;fill:none}.e.xh{opacity:.16}
+.e.up{stroke:var(--up);stroke-width:2;opacity:1}.e.dn{stroke:var(--dn);stroke-width:2;opacity:1}
+.e.dim{opacity:.05}.e.done{stroke:var(--ok);stroke-width:2}.e.xh.done{opacity:.55}
+.kv{opacity:0}.kv.up,.kv.dn{opacity:1}.kv.dim{opacity:0}
+.bh{font:700 14px system-ui,sans-serif;text-anchor:start}
+.tb{fill:var(--bg2);opacity:.7;stroke:var(--ln);stroke-width:1}
+.th{font:600 11px system-ui,sans-serif;fill:var(--mut);text-anchor:start}
+#lg{padding:4px 16px 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:var(--mut)}
+#lg i{font-style:normal}#lg b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.tc{font:inherit;border:1px solid var(--ln);background:none;color:var(--fg);border-radius:14px;padding:1px 10px;cursor:pointer;opacity:.45}
+.tc.on{opacity:1;background:var(--pn)}
+#pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+#pbar .pm{display:flex;gap:6px;flex-wrap:wrap}
+.vs{display:inline-flex;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.vs button{border:0!important;border-radius:0!important;margin:0!important;padding:3px 14px!important}
+.vs button.on{background:var(--fg)!important;color:var(--bg)!important}
+#pi{max-height:34vh;overflow:auto}
+#p{max-height:none}
+.ty{font-weight:400;color:var(--mut);font-size:12px;margin-left:6px}
+#sb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;z-index:5;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 8px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);color:var(--fg);font:600 14px system-ui,sans-serif;cursor:pointer;user-select:none}
+#sb.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#sb input{position:absolute;opacity:0;pointer-events:none}
+#sb .tk{width:28px;height:16px;border-radius:8px;background:var(--ln);position:relative;transition:background .15s}
+#sb .tk::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--bg);transition:left .15s}
+#sb.on .tk{background:var(--bg)}#sb.on .tk::after{left:14px;background:var(--fg)}
+</style></head><body>
+<header><h1>Matematikk for ingeniørfag 1 (IMAT1002)</h1>
+<p id="hp"></p></header>
+<div id="lg"><i><b style="background:var(--c0)"></b>Del 1 Grunnlag og modulær aritmetikk</i><i><b style="background:var(--c1)"></b>Del 2 Lineære ligningssystemer</i><i><b style="background:var(--c2)"></b>Del 3 Matriser og determinanter</i><i><b style="background:var(--c3)"></b>Del 4 Vektorrom</i><i><b style="background:var(--c4)"></b>Del 5 Egenverdier og egenvektorer</i><i><b style="background:var(--c5)"></b>Del 6 Differensialligninger</i><i><b style="background:var(--c6)"></b>Del 7 Numerikk og modellering</i><span style="flex-basis:100%"></span>Vis typer: <button class="tc on" data-t="D">● Begrep</button><button class="tc on" data-t="M">▶ Metode</button><button class="tc on" data-t="T">◆ Teorem og egenskap</button><button class="tc on" data-t="A">★ Anvendelse</button></div>
+<div id="zb"><button data-z="out" title="Zoom ut">−</button><button data-z="in" title="Zoom inn">+</button><button data-z="fit" title="Tilpass bredden">Tilpass</button><button data-z="reset" class="rs" title="Tilbakestill zoom">Reset</button></div>
+<label id="sb" title="Tving rekkefølge: et begrep kan bare krysses av når alle forkunnskaper er gjort"><input type="checkbox" id="sw"><span class="tk"></span>Tvungen progresjon</label>
+<div class="w"><svg id="g"></svg></div>
+<div id="p"><div id="pbar"><span class="vs"><button id="v1" class="on">Nivåkart</button><button id="v2">Tankekart</button></span><span class="pm"><button id="pb">Øv på begreper</button><button id="fb">Flashcards</button><button id="df">Definisjoner</button></span></div><div id="pi"></div></div>
+<div id="pr"><button id="px" title="Avslutt (Esc)">Avslutt</button><div id="pm"><div id="seg"></div><div id="tp"></div><div id="mid"><div id="qq"></div><div id="ta"><div id="tw"></div><div id="cr"></div></div><div id="cb"><button id="bk" title="Tilbake (Shift+Tab)" aria-label="Tilbake"><svg viewBox="0 0 24 24"><path d="M21 5l-8 7 8 7zM13 5l-8 7 8 7zM5 5H3v14h2z"/></svg></button><button id="sf" class="on" title="Shuffle av/på" aria-pressed="true">Shuffle</button><button id="hd" title="Skjul teksten til du trykker Enter" aria-pressed="false">Skjul</button><button id="sk" title="Hopp over (Tab)" aria-label="Hopp over"><svg viewBox="0 0 24 24"><path d="M3 5l8 7-8 7zM11 5l8 7-8 7zM19 5h2v14h-2z"/></svg></button></div></div></div><textarea id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div id="fc"><button id="fx" title="Avslutt (Esc)">Avslutt</button><div id="fm"><div id="fseg"></div><div id="ftp"></div><div id="fmid"><div id="fqq"></div><div id="fgrid"></div><div id="fctl"><span>Rutenett</span><button id="fdn">−</button><b id="fn"></b><button id="fup">+</button><span>Ekstra sjanser</span><button data-x="0">0</button><button data-x="1">1</button><button data-x="2">2</button><button id="fo">Kun idéer og filosofer</button><span id="fs"></span></div></div></div></div>
+<div id="dp"><button id="dx" title="Avslutt (Esc)">Avslutt</button><div id="dm"><div id="dseg"></div><div id="dtl"><span id="dsp"></span><input id="dsr" type="search" placeholder="Søk i definisjoner"><span id="dgr"><span id="dct"></span><button id="di2" class="on">Idéer og filosofer</button></span></div><div id="dls"></div></div></div>
+<script>const QA={"g1": [["hva er et komplekst tall", "Et tall på formen a + bi der i^2 = -1, med realdel a og imaginærdel b"], ["hva sier Eulers formel", "e^(i*theta) = cos(theta) + i*sin(theta)"]], "g2": [["hva betyr amplitude, periode og faseforskyvning for A*sin(w*t + phi)", "Amplituden er A, perioden er 2*pi/w og faseforskyvningen er phi"], ["hva er sammenhengen mellom sin og cos", "sin^2(x) + cos^2(x) = 1, og cos er sin forskjøvet med pi/2"]], "g3": [["hva er den deriverte av e^(k*t), sin(a*t) og cos(a*t)", "k*e^(k*t), a*cos(a*t) og -a*sin(a*t)"], ["hva sier kjerneregelen", "Den deriverte av f(g(t)) er f'(g(t)) * g'(t)"]], "g4": [["hva er integralet av e^(k*t)", "e^(k*t)/k + C"], ["hva sier delvis integrasjon", "Integralet av u*v' er u*v minus integralet av u'*v"]], "g5": [["hva betyr a kongruent med b modulo n", "At a og b har samme rest ved divisjon med n, altså at n deler a - b"], ["hvordan finner du den inverse til a modulo n", "Finn x slik at a*x er kongruent med 1 mod n, det finnes bare når a og n er relativt primiske"]], "l1": [["hva er et lineært ligningssystem", "Flere ligninger der hver ukjent bare forekommer i første potens, for eksempel a1*x1 + a2*x2 = b"], ["hvor mange løsninger kan et lineært system ha", "Ingen, nøyaktig én eller uendelig mange"]], "l2": [["hva er koeffisientmatrisen og totalmatrisen", "A inneholder koeffisientene og [A | b] har i tillegg høyresiden som siste kolonne"], ["hvordan skrives et system på matriseform", "A*x = b der x er vektoren av ukjente"]], "l3": [["hvilke tre radoperasjoner finnes", "Bytte to rader, gange en rad med et tall som ikke er null, og legge til et multiplum av en rad til en annen"], ["hvorfor endrer ikke radoperasjoner løsningsmengden", "Fordi hver operasjon kan angres, så det nye systemet har nøyaktig de samme løsningene"]], "l4": [["hva er Gauss-eliminasjon", "Å bruke radoperasjoner til å få trappeform og så løse nedenfra med tilbakesubstitusjon"], ["hva er trappeform", "Første ikke-nullelement i hver rad ligger lenger til høyre enn i raden over, og nullrader ligger nederst"]], "l5": [["hva er redusert trappeform", "Trappeform der hver pivot er 1 og er eneste ikke-null i sin kolonne"], ["hva er forskjellen på Gauss og Gauss-Jordan", "Gauss stopper i trappeform, Gauss-Jordan fortsetter til redusert trappeform"]], "l6": [["hva er basisvariabler og frie variabler", "Basisvariabler hører til pivotkolonnene, frie variabler til de andre og kan velges som parametere"], ["hvordan skrives løsningen når det finnes frie variabler", "Basisvariablene uttrykkes ved de frie, for eksempel som en parametrisert vektor"]], "l7": [["hva er et homogent system", "Et system A*x = 0"], ["når har et homogent system ikke-trivielle løsninger", "Når det finnes minst én fri variabel, altså færre pivoter enn ukjente"]], "l8": [["når har systemet ingen løsning", "Når trappeformen har en rad 0 = c med c ulik 0, altså en pivot i siste kolonne"], ["når har systemet entydig løsning", "Når systemet er konsistent og hver kolonne i A har en pivot, uten frie variabler"]], "m1": [["hva er den transponerte av en matrise", "A^T får radene til A som kolonner, og (AB)^T = B^T * A^T"], ["hvordan legges matriser sammen", "Elementvis, og matrisene må ha samme størrelse"]], "m2": [["hvordan multipliseres to matriser", "Element (i,j) i AB er rad i i A ganget med kolonne j i B, og antall kolonner i A må være lik antall rader i B"], ["er matrisemultiplikasjon kommutativ", "Nei, AB er generelt ulik BA"]], "m3": [["hva er identitetsmatrisen", "Diagonalmatrise med enere på diagonalen, og A*I = I*A = A"], ["hva er en symmetrisk matrise", "En matrise med A^T = A"]], "m4": [["hva er den inverse til en matrise", "A^-1 slik at A*A^-1 = A^-1*A = I"], ["hva er formelen for inversen til et produkt", "(AB)^-1 = B^-1 * A^-1"]], "m5": [["hvordan finner du inversen med Gauss-Jordan", "Radreduser [A | I] til [I | A^-1]"], ["hva betyr det hvis A ikke kan reduseres til I", "At A ikke er invertibel (singulær)"]], "m6": [["hva er inversen til en 2x2-matrise", "1/(ad - bc) ganger matrisen med a og d byttet og b og c skiftet fortegn"], ["når finnes inversen til en 2x2-matrise", "Når ad - bc er ulik 0"]], "m7": [["hva er determinanten til en 2x2-matrise", "ad - bc for matrisen med radene (a,b) og (c,d)"], ["hvordan beregnes determinanten med kofaktorutvikling", "Utvikle langs en rad eller kolonne: sum av elementene ganger fortegn ganger deres minordeterminant"]], "m8": [["hva sier determinanten om invertibilitet", "A er invertibel nøyaktig når det A er ulik 0"], ["hva er det(AB)", "det(AB) = det(A)*det(B)"]], "m9": [["hvordan finner du inversen modulo n", "Bruk formelen med determinant og adjungert, men bytt 1/det med den modulære inversen til determinanten, som finnes når det og n er relativt primiske"], ["hvorfor velges ofte et primtall som modulus", "Da har alle tall ulik 0 en invers, og en matrise er invertibel mod p nøyaktig når determinanten er ulik 0 mod p"]], "m10": [["hvordan krypteres med Hill-siffer", "Skriv teksten som vektorer av tall, regn c = A*v mod 29 for hver blokk og gjør tallene om til bokstaver"], ["hvordan dekrypteres med Hill-siffer", "Regn v = A^-1 * c mod 29, så A må være invertibel modulo 29"]], "v1": [["hva er en vektor i R^n", "En ordnet liste av n reelle tall som kan legges sammen og skaleres"], ["hva er lengden til vektoren (x1, x2)", "sqrt(x1^2 + x2^2)"]], "v2": [["hva er en lineær kombinasjon", "c1*v1 + c2*v2 + ... + ck*vk for tall c1 til ck"], ["når har A*x = b en løsning", "Når b er en lineær kombinasjon av kolonnene i A"]], "v3": [["hva er spennet til vektorene", "Mengden av alle lineære kombinasjoner av dem"], ["hvordan avgjør du om en vektor ligger i spennet", "Løs systemet [v1 ... vk | b], vektoren ligger i spennet hvis systemet har løsning"]], "v4": [["hva er et vektorrom", "En mengde med addisjon og skalarmultiplikasjon som er lukket og oppfyller aksiomene, blant annet null-vektor og additiv invers"], ["nevn eksempler på vektorrom", "R^n, matriser av gitt størrelse, polynomer av grad høyst n og funksjoner"]], "v5": [["hva er et underrom", "En delmengde som inneholder null-vektoren og er lukket under addisjon og skalarmultiplikasjon"], ["hvordan viser du at en mengde er et underrom", "Sjekk at 0 er med, at summen av to elementer er med og at skalarmultiplum er med"]], "v6": [["hva betyr lineært uavhengig", "Den eneste løsningen av c1*v1 + ... + ck*vk = 0 er alle c lik 0"], ["hvordan sjekker du lineær uavhengighet", "Sett vektorene som kolonner i en matrise og se om A*x = 0 bare har den trivielle løsningen, altså pivot i hver kolonne"]], "v7": [["hva er en basis", "Et lineært uavhengig sett som utspenner rommet"], ["hvordan finner du en basis for et underrom", "Finn et utspennende sett og fjern vektorer som er lineære kombinasjoner av de andre, for eksempel ved pivotkolonner"]], "v8": [["hva er dimensjonen til et vektorrom", "Antall vektorer i en basis"], ["hva er dimensjonen til rommet av funksjoner c1 + c2*cos(t/2) + c3*sin(t/2)", "3, siden 1, cos(t/2) og sin(t/2) er en basis"]], "v9": [["hva er koordinatene til en vektor i en basis", "Koeffisientene i den entydige lineære kombinasjonen av basisvektorene som gir vektoren"], ["hvorfor er koordinatene entydige", "Fordi basisvektorene er lineært uavhengige"]], "v10": [["hva er nullrommet til en matrise", "Alle x slik at A*x = 0, og det er et underrom"], ["hvordan finner du en basis for nullrommet", "Løs A*x = 0 og skriv løsningen som kombinasjon av vektorer, ett for hver fri variabel"]], "v11": [["hva er kolonnerommet til en matrise", "Spennet av kolonnene til A, det vil si alle b slik at A*x = b har løsning"], ["hvordan finner du en basis for kolonnerommet", "Ta pivotkolonnene i den opprinnelige matrisen A"]], "v12": [["hva er rangen til en matrise", "Dimensjonen til kolonnerommet, som er antall pivoter"], ["hva sier rangteoremet", "rang(A) + dim Nul(A) = antall kolonner i A"]], "v13": [["hvorfor danner funksjoner et vektorrom", "Man kan legge sammen funksjoner og gange dem med tall, og reglene i vektorromaksiomene er oppfylt"], ["hva er en basis for funksjonene c1 + c2*cos(t/2) + c3*sin(t/2)", "Funksjonene 1, cos(t/2) og sin(t/2)"]], "v14": [["hva er trigonometrisk interpolasjon", "Å finne en kombinasjon av sin og cos som går gjennom gitte datapunkter"], ["hvordan finner du c1, c2 og c3 når h(t) går gjennom tre punkter", "Sett inn de tre punktene, få et 3x3-system i c1, c2 og c3, og løs det med Gauss-eliminasjon"]], "v15": [["hva skjer med tre ukjente og bare to punkter", "Systemet er underbestemt og har uendelig mange løsninger"], ["hva skjer med tre ukjente og fire punkter", "Systemet er overbestemt og har vanligvis ingen løsning som treffer alle punktene"]], "v16": [["hvorfor må en ny funksjon u(t) være lineært uavhengig av basisen", "Ellers er den en kombinasjon av basisfunksjonene og tilfører ingen ny frihet i modellen"], ["hvorfor tilfører sin(t/2 + 20) ingenting nytt", "Den kan skrives som en kombinasjon av sin(t/2) og cos(t/2) med addisjonsformelen"]], "e1": [["hva er en egenverdi og en egenvektor", "Et tall lambda og en vektor v ulik 0 med A*v = lambda*v"], ["hva betyr det geometrisk at v er en egenvektor", "A strekker eller snur v, men v blir liggende på samme linje gjennom origo"]], "e2": [["hva er det karakteristiske polynomet", "det(A - lambda*I), og nullpunktene er egenverdiene"], ["hvordan finner du egenverdiene til en 2x2-matrise", "Løs lambda^2 - spor(A)*lambda + det(A) = 0"]], "e3": [["hvordan finner du egenvektorene til en egenverdi", "Løs (A - lambda*I)*v = 0, og løsningene ulik null er egenvektorene"], ["hva er et egenrom", "Nullrommet til A - lambda*I, altså alle egenvektorene pluss null-vektoren"]], "e4": [["når får en reell matrise komplekse egenverdier", "Når det karakteristiske polynomet har komplekse røtter, og de kommer i konjugerte par"], ["hva er egenvektorene når egenverdien er kompleks", "Komplekse vektorer, og vektoren til den konjugerte egenverdien er den konjugerte vektoren"]], "e5": [["hvilke egenskaper har egenverdiene til en trekantmatrise", "De er elementene på diagonalen"], ["hva er summen og produktet av egenverdiene", "Summen er sporet og produktet er determinanten"]], "e6": [["hva betyr det å diagonalisere en matrise", "Å skrive A = P*D*P^-1 med D diagonal av egenverdiene og P med egenvektorene som kolonner"], ["når kan en n x n-matrise diagonaliseres", "Når den har n lineært uavhengige egenvektorer"]], "d1": [["hva er en differensialligning", "En ligning som inneholder en ukjent funksjon og dens deriverte"], ["hva betyr orden og initialverdiproblem", "Orden er høyeste deriverte som forekommer, og et initialverdiproblem har ligningen pluss startverdier"]], "d2": [["hva viser et retningsfelt", "Stigningen y' = f(t,y) i hvert punkt, og løsningene følger linjestykkene"], ["hvordan skisserer du en løsningskurve fra et retningsfelt", "Start i initialpunktet og følg retningen til linjestykkene"]], "d3": [["hva er en separabel ligning", "En ligning på formen y' = f(t)*g(y)"], ["hvordan løser du en separabel ligning", "Skriv dy/g(y) = f(t) dt, integrer begge sider og løs for y"]], "d4": [["hva er en første ordens lineær ligning", "y' + p(t)*y = q(t)"], ["hvordan løser du den med integrerende faktor", "Multipliser med mu = e^(integralet av p), så blir (mu*y)' = mu*q, integrer og løs for y"]], "d5": [["hva er løsningen av y' = k*y", "y = C*e^(k*t)"], ["hva er løsningen av y' = c*(L - y) med y(0) = y0", "y = L - (L - y0)*e^(-c*t), som går mot L når t går mot uendelig"]], "d6": [["hvordan bestemmer du konstantene i den generelle løsningen", "Sett inn startverdiene, for eksempel y(0) = y0, og løs for konstantene"], ["hvor mange startbetingelser trenger en ODE av orden n", "n startbetingelser"]], "d7": [["hva er en andreordens lineær ODE med konstante koeffisienter", "a*y'' + b*y' + c*y = f(t) med konstante a, b og c"], ["hva er forskjellen på homogen og partikulær løsning", "Homogen løser ligningen med høyresiden lik 0, partikulær løser hele ligningen, og generell løsning er summen"]], "d8": [["hva er den karakteristiske ligningen til a*y'' + b*y' + c*y = 0", "a*r^2 + b*r + c = 0"], ["hvordan finner du røttene", "r = (-b +- sqrt(b^2 - 4ac)) / (2a)"]], "d9": [["hva er den homogene løsningen med to ulike reelle røtter", "y = C1*e^(r1*t) + C2*e^(r2*t)"], ["hva er løsningen ved dobbelrot og ved komplekse røtter alfa +- beta*i", "Dobbelrot: (C1 + C2*t)*e^(r*t). Komplekse: e^(alfa*t)*(C1*cos(beta*t) + C2*sin(beta*t))"]], "d10": [["hva er metoden med ubestemte koeffisienter", "Gjett en partikulærløsning med samme form som høyresiden, med ukjente koeffisienter, sett inn og løs"], ["hva gjetter du når høyresiden er sin(w*t)", "y_p = A*sin(w*t) + B*cos(w*t)"]], "d11": [["hva er den generelle løsningen til en inhomogen ODE", "y = y_h + y_p"], ["hvordan bestemmer du C1 og C2", "Sett inn y(0) og y'(0) i den generelle løsningen og løs systemet for C1 og C2"]], "d12": [["hva sier Hookes lov", "Kraften fra en fjær er proporsjonal med utslaget, F = -k*x"], ["hva betyr leddene i m*x'' + c*x' + k*x = p(t)", "m er masse, c er demping, k er stivhet og p(t) er ytre kraft"]], "d13": [["hva avgjør om svingningen er underdempet, kritisk dempet eller overdempet", "Diskriminanten c^2 - 4*m*k: negativ, null eller positiv"], ["hvordan oppfører løsningen seg ved underdemping", "Den svinger med avtagende amplitude e^(alfa*t) med alfa mindre enn 0"]], "d14": [["hvilken ligning beskriver en RLC-krets", "L*I'' + R*I' + I/C = V'(t)"], ["hva svarer til masse, demping og stivhet i RLC-kretsen", "Induktans L, resistans R og 1/C"]], "d15": [["hva er resonans", "At den påtrykte frekvensen er lik egenfrekvensen, slik at amplituden blir stor"], ["når kan amplituden vokse ubegrenset", "Når c = 0 og den påtrykte frekvensen er lik egenfrekvensen"]], "d16": [["hvordan skrives en andreordens ODE som et system", "Sett x1 = x og x2 = x', så er x1' = x2 og x2' = (p - c*x2 - k*x1)/m"], ["hvilken matrise får du for m*x'' + c*x' + k*x = p(t)", "A = [[0, 1], [-k/m, -c/m]] og p-vektoren (0, p/m)"]], "d17": [["hva er matriseformen til et lineært system", "x'(t) = A*x(t) + p(t)"], ["hva er et homogent system", "x' = A*x"]], "d18": [["hva er egenverdimetoden", "Finn egenverdier og egenvektorer til A, og løsningen er summen av c_i*v_i*e^(lambda_i*t)"], ["hva skjer når egenverdiene er komplekse", "Løsningen får sin- og cos-ledd, med e^(alfa*t) fra realdelen og beta fra imaginærdelen"]], "d19": [["hva avgjør om løsningen går mot null når t går mot uendelig", "At alle egenverdiene har negativ realdel"], ["hva betyr egenverdier med positiv realdel", "Løsningene vokser ubegrenset"]], "n1": [["hva er matematisk modellering", "Å oversette et problem til matematikk, løse det og tolke svaret med forutsetningene i mente"], ["hvorfor er forutsetninger viktige i en modell", "De avgjør hva modellen kan gjelde for og hvor godt løsningen stemmer med virkeligheten"]], "n2": [["hvordan balanserer du en kjemisk ligning med lineær algebra", "Sett antall av hvert grunnstoff på hver side lik hverandre, få et homogent system, og løs det for heltall"], ["hva er begrensende reaktant", "Reaktanten som brukes opp først og dermed bestemmer hvor mye produkt som dannes"]], "n3": [["hva er numerisk tilnærming til den deriverte", "y'(t_n) er omtrent (y(t_{n+1}) - y(t_n)) / (t_{n+1} - t_n)"], ["når brukes numerisk derivasjon", "Når vi bare har måledata i punkter og ikke en formel"]], "n4": [["hva er Eulers metode", "y_{n+1} = y_n + h*f(t_n, y_n) med steglengde h"], ["hvordan bruker du Eulers metode steg for steg", "Start med y0, regn f i punktet, gå ett steg h langs tangenten og gjenta"]], "n5": [["hva skjer når steglengden h minker", "Tilnærmingen blir bedre, og feilen i metoden er proporsjonal med h"], ["hva er ulempen med små steg", "Flere beregninger, og avrundingsfeil kan hope seg opp"]], "n6": [["hvordan brukes Eulers metode på et system", "x_{n+1} = x_n + h*(A*x_n + p(t_n)) med vektorer"], ["hvordan brukes den på en andreordens ODE", "Skriv om til et system med x og x' og bruk Eulers metode på vektoren"]], "n7": [["hvilke funksjoner trenger du i numpy for dette kurset", "np.linalg.solve for systemer, np.linalg.eig for egenverdier, np.array for matriser og matplotlib til plott"], ["hvordan løser du A*x = b i Python", "x = np.linalg.solve(A, b)"]], "n8": [["hva er Haber-Bosch-prosessen", "N2 + 3 H2 gir 2 NH3 i likevekt, en reversibel reaksjon"], ["hva er likevekt i modellen x2' = c*(L - x2)", "x2 går mot L når t går mot uendelig, så L er likevektsverdien"]]};</script>
+<script>
+const H=["Del 1 Grunnlag og modulær aritmetikk", "Del 2 Lineære ligningssystemer", "Del 3 Matriser og determinanter", "Del 4 Vektorrom", "Del 5 Egenverdier og egenvektorer", "Del 6 Differensialligninger", "Del 7 Numerikk og modellering"];
+const S=`g1|Komplekse tall|a + bi med i^2 = -1. Konjugat, modulus og Eulers formel.|D|Tall og modulo
+g5|Modulær aritmetikk|a kongruent med b mod n. Rest og invers modulo n.|D|Tall og modulo
+g2|Trigonometriske funksjoner|sin og cos, amplitude, periode, faseforskyvning og addisjonsformler.|D|Funksjoner og kalkulus
+g3|Derivasjon|Derivasjonsregler, kjerneregelen, derivert av e^(kt), sin og cos.|M|Funksjoner og kalkulus
+g4|Integrasjon|Antiderivert, substitusjon og delvis integrasjon.|M|Funksjoner og kalkulus
+l1|Lineært ligningssystem|Flere lineære ligninger. Ingen, én eller uendelig mange løsninger.|D|Systemer og matriseform
+l2|Matriseform og totalmatrise|Ax = b med koeffisientmatrise A og totalmatrise [A, b].|D|Systemer og matriseform
+l3|Radoperasjoner|Bytt rader, skaler en rad, legg til multiplum av en annen. Beholder løsningen.|M|Gauss-metoden
+l4|Gauss-eliminasjon|Reduser til trappeform og løs med tilbakesubstitusjon.|M|Gauss-metoden
+l5|Gauss-Jordan og redusert trappeform|Pivot lik 1 med nuller over og under. Entydig form.|M|Gauss-metoden
+l6|Basisvariable og frie variabler|Pivotkolonner gir basisvariable, resten er frie parametere.|D|Løsningsmengden
+l7|Homogene systemer|Ax = 0 har alltid den trivielle løsningen. Frie variabler gir flere.|D|Løsningsmengden
+l8|Antall løsninger|Konsistent eller ikke, entydig eller uendelig mange, avgjort av pivotene.|T|Løsningsmengden
+m1|Matriseoperasjoner|Addisjon, skalarmultiplikasjon og transponering.|M|Matriseregning
+m2|Matrisemultiplikasjon|Rad ganger kolonne. Ikke kommutativ. Dimensjonskrav.|M|Matriseregning
+m3|Spesielle matriser|Identitet, diagonal, trekant, symmetrisk og nullmatrise.|D|Matriseregning
+m4|Inverse matriser|AB = I = BA. Finnes bare for kvadratiske, ikke-singulære matriser.|D|Invers
+m5|Invers med Gauss-Jordan|Radreduser [A, I] til [I |M|Invers
+m6|Invers av 2x2-matrise|1/(ad - bc) ganger [[d, -b], [-c, a]].|M|Invers
+m7|Determinant|ad - bc for 2x2. Kofaktorutvikling. Produkt av diagonalen for trekantmatriser.|M|Determinant
+m8|Determinant og invertibilitet|det A ≠ 0 betyr invertibel og entydig løsning av Ax = b.|T|Determinant
+m9|Invers modulo n|Bruk invers av determinanten mod n. Krever at det og n er relativt primiske.|M|Modulær invers og kryptering
+m10|Hill-siffer|Kryptering c = A v mod 29. Dekryptering med A^-1 mod 29.|A|Modulær invers og kryptering
+v1|Vektorer i R^n|Addisjon, skalarmultiplikasjon og geometrisk tolkning.|D|Vektorer og vektorrom
+v2|Lineær kombinasjon|c1 v1 + ... + ck vk. Ax = b er løsbar når b er en kombinasjon av kolonnene.|D|Vektorer og vektorrom
+v3|Span|Mengden av alle lineære kombinasjoner av vektorene.|D|Vektorer og vektorrom
+v4|Vektorrom|Mengde med addisjon og skalarmultiplikasjon som oppfyller aksiomene.|D|Vektorer og vektorrom
+v5|Underrom|Inneholder 0 og er lukket under addisjon og skalarmultiplikasjon.|D|Vektorer og vektorrom
+v6|Lineær uavhengighet|c1 v1 + ... + ck vk = 0 bare når alle c er 0.|D|Uavhengighet og basis
+v7|Basis|Lineært uavhengige vektorer som utspenner rommet.|D|Uavhengighet og basis
+v8|Dimensjon|Antall vektorer i en basis, lik for alle baser.|D|Uavhengighet og basis
+v9|Koordinater|Vektor skrevet som kombinasjon av basisvektorene.|D|Uavhengighet og basis
+v10|Nullrom|Alle x med Ax = 0. Basis fra frie variabler.|D|Nullrom, kolonnerom og rang
+v11|Kolonnerom|Spennet av kolonnene. Basis fra pivotkolonnene.|D|Nullrom, kolonnerom og rang
+v12|Rang og rangteoremet|rang A + dim Nul A = antall kolonner.|T|Nullrom, kolonnerom og rang
+v13|Funksjonsrom|Funksjoner danner vektorrom, for eksempel c1 + c2 cos(t/2) + c3 sin(t/2).|D|Funksjonsrom og interpolasjon
+v14|Trigonometrisk interpolasjon|Finn koeffisientene slik at funksjonen går gjennom punktene.|A|Funksjonsrom og interpolasjon
+v15|Under- og overbestemte systemer|Færre punkter gir uendelig mange løsninger, flere gir vanligvis ingen.|T|Funksjonsrom og interpolasjon
+v16|Valg av tilleggsfunksjon|Må være lineært uavhengig av basisen for å tilføre noe nytt.|T|Funksjonsrom og interpolasjon
+e1|Egenverdi og egenvektor|A v = lambda v med v ulik 0.|D|Egenverdier og egenvektorer
+e2|Karakteristisk polynom|det(A - lambda I) = 0 gir egenverdiene.|M|Egenverdier og egenvektorer
+e3|Finne egenvektorer|Løs (A - lambda I) v = 0. Egenrommet er et nullrom.|M|Egenverdier og egenvektorer
+e4|Komplekse egenverdier|Reelle matriser kan ha komplekse egenverdier i konjugerte par.|T|Videre egenskaper
+e5|Spor og determinant|Sum av egenverdiene er sporet, produktet er determinanten.|T|Videre egenskaper
+e6|Diagonalisering|A = P D P^-1 når A har n lineært uavhengige egenvektorer.|T|Videre egenskaper
+d1|Differensialligninger og begreper|Orden, lineær, generell og partikulær løsning, initialverdiproblem.|D|Første ordens ligninger
+d2|Retningsfelt|Grafisk tolkning av y' = f(t, y).|M|Første ordens ligninger
+d3|Separable ligninger|y' = f(t) g(y): separer variablene og integrer.|M|Første ordens ligninger
+d4|Første ordens lineære ligninger|y' + p y = q med integrerende faktor.|M|Første ordens ligninger
+d5|Vekst og avtak|y' = k y gir y = C e^(kt). y' = c(L - y) går mot L.|A|Første ordens ligninger
+d6|Initialbetingelser|Bestem konstantene i den generelle løsningen fra startverdiene.|M|Første ordens ligninger
+d7|Andreordens lineære ODE|a y'' + b y' + c y = f(t). Homogen pluss partikulær løsning.|D|Andre ordens ligninger
+d8|Karakteristisk ligning|a r^2 + b r + c = 0 avgjør formen på den homogene løsningen.|M|Andre ordens ligninger
+d9|Homogen løsning: tre tilfeller|To reelle røtter, dobbelrot eller komplekse røtter.|T|Andre ordens ligninger
+d10|Partikulærløsning|Ubestemte koeffisienter for sin, cos, eksponential og polynom.|M|Andre ordens ligninger
+d11|Generell løsning (2. orden)|y = y_h + y_p. Bestem C1 og C2 fra y(0) og y'(0).|M|Andre ordens ligninger
+d12|Fjær og demping|m x'' + c x' + k x = p(t) fra Hookes lov.|A|Svingninger og kretser
+d13|Demping: tre tilfeller|c^2 - 4mk mindre enn, lik eller større enn 0.|T|Svingninger og kretser
+d14|RLC-krets|L I'' + R I' + I/C = V'(t). Samme form som fjærmodellen.|A|Svingninger og kretser
+d15|Resonans|Påtrykt frekvens lik egenfrekvensen gir stor amplitude.|A|Svingninger og kretser
+d16|Omskriving til system|x1 = x og x2 = x' gir et førsteordens system.|M|Systemer av ligninger
+d17|System på matriseform|x' = A x + p(t).|D|Systemer av ligninger
+d18|Egenverdimetoden|x = sum c_i v_i e^(lambda_i t) for homogene systemer.|M|Systemer av ligninger
+d19|Likevekt og langtidsatferd|Egenverdienes fortegn avgjør hva som skjer når t går mot uendelig.|T|Systemer av ligninger
+n1|Modellering|Fra problem til ligning, forutsetninger og tolking av løsning.|D|Modellering
+n2|Støkiometri|Balansere kjemiske ligninger som homogent system med heltallsløsning.|A|Modellering
+n8|Kjemisk likevekt|Haber-Bosch: x2' = c(L - x2), 2 x1 + x2 konstant, likevekt når t går mot uendelig.|A|Modellering
+n3|Numerisk derivasjon|y'(t_n) ≈ (y(t_{n+1}) - y(t_n)) / h.|M|Numerikk
+n4|Eulers metode|y_{n+1} = y_n + h f(t_n, y_n).|M|Numerikk
+n5|Steglengde og feil|Mindre h gir bedre tilnærming. Feilen er proporsjonal med h.|T|Numerikk
+n6|Eulers metode for systemer|x_{n+1} = x_n + h (A x_n + p(t_n)).|M|Numerikk
+n7|Python og numpy|Arrays, linalg.solve, eig og plotting.|M|Verktøy`;
+const PRS=`g1|
+g2|
+g3|
+g4|g3
+g5|
+l1|
+l2|l1
+l3|l2
+l4|l3
+l5|l4
+l6|l5
+l7|l6
+l8|l6
+m1|l2
+m2|m1
+m3|m1
+m4|m2,l5
+m5|m4
+m6|m4
+m7|m3
+m8|m7,m4
+m9|m8,g5
+m10|m9,m2
+v1|l1
+v2|v1,m2
+v3|v2
+v4|v1
+v5|v4,v3
+v6|v3,l7
+v7|v6,v5
+v8|v7
+v9|v7
+v10|v5,l7
+v11|v5,l6
+v12|v8,v10,v11
+v13|v7,g2
+v14|v13,l8
+v15|v14
+v16|v13,v6
+e1|m2,v6
+e2|e1,m7
+e3|e2,v10
+e4|e2,g1
+e5|e2
+e6|e3,m4
+d1|g3
+d2|d1
+d3|d1,g4
+d4|d1,g4
+d5|d3
+d6|d1
+d7|d1
+d8|d7,g1
+d9|d8
+d10|d9,g2
+d11|d10,d6
+d12|d9
+d13|d12
+d14|d12
+d15|d10,d12
+d16|d7,m2
+d17|d16
+d18|d17,e3
+d19|d18,e4
+n1|
+n2|l7
+n3|g3
+n4|d1,n3
+n5|n4
+n6|n4,d17
+n7|
+n8|d5,n2`;
+const TN={D:"Begrep",M:"Metode",T:"Teorem og egenskap",A:"Anvendelse"},TG={D:"●",M:"▶",T:"◆",A:"★"};
+const N={},L=[];
+S.split("\n").forEach(r=>{const[a,b,c,ty,tm]=r.split("|");N[a]={id:a,nm:b,ds:c,ty,tm,h:"glmvedn".indexOf(a[0]),pa:[],ch:[]};L.push(N[a])});
+PRS.split("\n").forEach(r=>{const[a,b]=r.split("|");N[a].pa=b?b.split(","):[]});
+const AN={},fa=id=>AN[id]??(AN[id]=new Set(N[id].pa.flatMap(p=>[p,...fa(p)])));
+L.forEach(n=>{n.pa=n.pa.filter(p=>!n.pa.some(q=>q!=p&&fa(q).has(p)))});
+L.forEach(n=>n.pa.forEach(p=>N[p].ch.push(n.id)));
+const des=(id,s=new Set)=>{N[id].ch.forEach(p=>{if(!s.has(p)){s.add(p);des(p,s)}});return s};
+const num=(x,y)=>x.localeCompare(y,"en",{numeric:true});
+const WRAP=(s,m)=>{const o=[];let c="";s.split(/(?<=-)|\s+/).forEach(w=>{if(!w)return;const j=c&&!c.endsWith("-")?" ":"";if((c+j+w).length>m&&c){o.push(c);c=w}else c=c+j+w});o.push(c);return o};
+const g=document.getElementById("g"),P=document.getElementById("p"),PI=document.getElementById("pi"),wr=document.querySelector(".w");
+let sel=null,done=new Set,strict=false,view="niva",tf={D:1,M:1,T:1,A:1},VW=1000,VH=1000,z=1,z0=1;
+try{done=new Set(JSON.parse(localStorage.getItem("kt-mat1")||"[]"));strict=localStorage.getItem("kt-mat1-strict")=="1";view=localStorage.getItem("kt-mat1-view")||"niva"}catch(e){}
+const save=()=>{try{localStorage.setItem("kt-mat1",JSON.stringify([...done]))}catch(e){}};
+const lk=i=>strict&&!done.has(i)&&[...fa(i)].some(a=>!done.has(a));
+/* ---------- layout: nivåkart (deler stablet nedover) ---------- */
+function layNiva(){
+ VW=1000;const C0=150,HD=46,GY=96;let y=10;const bands=[];
+ H.forEach((_,h)=>{
+  const ns=L.filter(n=>n.h==h),lv={};
+  const lvl=n=>lv[n.id]??(lv[n.id]=Math.max(-1,...n.pa.filter(p=>N[p].h==h).map(p=>lvl(N[p])))+1);
+  ns.forEach(lvl);
+  const rows=[];ns.forEach(n=>{(rows[lv[n.id]]=rows[lv[n.id]]||[]).push(n)});
+  rows.forEach(r=>{r.sort((a,b)=>num(a.id,b.id));r.forEach((n,i)=>n.o=i-(r.length-1)/2)});
+  const bc=(n,k)=>{const q=n[k].filter(p=>N[p].h==h).map(p=>N[p].o);return q.length?q.reduce((a,b)=>a+b)/q.length:n.o};
+  for(let t=0;t<6;t++){for(let i=1;i<rows.length;i++){rows[i].sort((a,b)=>bc(a,"pa")-bc(b,"pa"));rows[i].forEach((n,k)=>n.o=k-(rows[i].length-1)/2)}
+   for(let i=rows.length-2;i>=0;i--){rows[i].sort((a,b)=>bc(a,"ch")-bc(b,"ch"));rows[i].forEach((n,k)=>n.o=k-(rows[i].length-1)/2)}}
+  const mx=Math.max(...rows.map(r=>r.length)),C=Math.min(C0,(VW-90)/mx),hh=HD+rows.length*GY+4;
+  rows.forEach((r,i)=>r.forEach((n,k)=>{n.x=VW/2+(k-(r.length-1)/2)*C;n.y=y+HD+i*GY+34}));
+  bands.push({h,y,hh});y+=hh+14});
+ VH=y;return bands}
+/* ---------- layout: tankekart (grupper etter tema, tegnet som regioner) ---------- */
+function layKart(){
+ const CW=540,GAP=20,PW=164,PH=42,PG=8;VW=CW*2+GAP+20;const cols=[10,10],regs=[];
+ H.forEach((_,h)=>{
+  const ns=L.filter(n=>n.h==h),tms=[...new Set(ns.map(n=>n.tm))];let yy=44;const tb=[];
+  tms.forEach(t=>{const m=ns.filter(n=>n.tm==t),rows=Math.ceil(m.length/3),hh=30+rows*(PH+PG)+4;tb.push({t,m,y:yy,hh});yy+=hh+10});
+  const c=cols[0]<=cols[1]?0:1,x=10+c*(CW+GAP),y=cols[c];
+  tb.forEach(b=>b.m.forEach((n,i)=>{n.x=x+16+PW/2+(i%3)*(PW+PG);n.y=y+b.y+30+Math.floor(i/3)*(PH+PG)+PH/2}));
+  regs.push({h,x,y,w:CW,hh:yy,tb});cols[c]+=yy+14});
+ VH=Math.max(...cols)+4;return regs}
+/* ---------- tegning ---------- */
+let bandsC=[],regsC=[];
+function render(){
+ let h="";const dh=view=="niva"?(bandsC=layNiva()):(regsC=layKart());
+ if(view=="niva"){
+  dh.forEach(b=>{h+=`<rect x="6" y="${b.y}" width="${VW-12}" height="${b.hh}" rx="14" style="fill:var(--c${b.h})" opacity=".08"/><text class="bh" x="22" y="${b.y+28}" style="fill:var(--c${b.h})">${H[b.h]}</text>`});
+ }else{
+  dh.forEach(r=>{h+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.hh}" rx="14" style="fill:var(--c${r.h})" opacity=".08"/><text class="bh" x="${r.x+16}" y="${r.y+28}" style="fill:var(--c${r.h})">${H[r.h]}</text>`;
+   r.tb.forEach(b=>{h+=`<rect x="${r.x+8}" y="${r.y+b.y}" width="${r.w-16}" height="${b.hh}" rx="10" class="tb"/><text class="th" x="${r.x+18}" y="${r.y+b.y+20}">${b.t}</text>`})});
+ }
+ L.forEach(n=>n.pa.forEach(p=>{const a=N[p],x=(view=="niva"&&a.h!=n.h)?1:0;
+  const dx=n.x-a.x,dy=n.y-a.y,d=Math.hypot(dx,dy)||1,k=view=="kart"?.12:0,cx=(a.x+n.x)/2-dy/d*d*k,cy=(a.y+n.y)/2+dx/d*d*k;
+  h+=view=="niva"?`<line class="e" data-x="${x}" data-a="${a.id}" data-b="${n.id}" x1="${a.x}" y1="${a.y}" x2="${n.x}" y2="${n.y}"/>`:`<path class="e kv" data-a="${a.id}" data-b="${n.id}" d="M${a.x},${a.y}Q${cx},${cy} ${n.x},${n.y}"/>`}));
+ L.forEach(n=>{
+  if(view=="niva"){h+=`<g class="n" data-id="${n.id}" style="--cc:var(--c${n.h})" transform="translate(${n.x},${n.y})"><circle r="15"/><text class="i" y="4">${n.id}</text>${WRAP(n.nm,19).map((t,i)=>`<text class="l" y="${29+i*12}">${t}</text>`).join("")}</g>`}
+  else{const ls=WRAP(n.nm,21);h+=`<g class="n kp" data-id="${n.id}" style="--cc:var(--c${n.h})" transform="translate(${n.x},${n.y})"><rect x="-82" y="-21" width="164" height="42" rx="10"/><text class="gl" x="-70" y="4">${TG[n.ty]}</text>${ls.map((t,i)=>`<text class="pt" x="4" y="${(i-(ls.length-1)/2)*13+4}">${t}</text>`).join("")}</g>`}});
+ g.setAttribute("viewBox",`0 0 ${VW} ${VH}`);g.innerHTML=h;
+ z0=Math.min(1.35,Math.max(.3,(wr.clientWidth-16)/VW));zoom(z0);
+ document.getElementById("hp").innerHTML=view=="niva"?"Delene er stablet i kursets rekkefølge, så alt går nedover: <b>Grunnlag øverst</b>, deretter lineære ligningssystemer, matriser, vektorrom, egenverdier, differensialligninger og numerikk. Rader i en del er nivåer: noder på samme rad har like mye forkunnskap bak seg. Trykk på en node for å se hva du trenger først (blå) og hva den åpner for (oransje).":"Begrepene er gruppert etter tema, og symbolet viser hva slags kunnskap det er: ● begrep, ▶ metode du må kunne utføre, ◆ teorem og egenskap, ★ anvendelse og modell. Trykk på et begrep for å se forkunnskapene (blå) og hva det åpner for (oransje). Filtrer på type med knappene over.";
+ document.getElementById("v1").classList.toggle("on",view=="niva");document.getElementById("v2").classList.toggle("on",view=="kart");paint()}
+function zoom(nz){nz=Math.min(2.5,Math.max(.2,nz));const top=g.getBoundingClientRect().top+scrollY,cx=(wr.scrollLeft+wr.clientWidth/2)/z,cy=(scrollY+innerHeight/2-top)/z;z=nz;g.setAttribute("width",VW*z);g.setAttribute("height",VH*z);wr.scrollLeft=cx*z-wr.clientWidth/2}
+function reveal(ids){
+ const top=g.getBoundingClientRect().top+scrollY,ys=ids.map(i=>N[i].y*z+top),lo=Math.min(...ys)-50,hi=Math.max(...ys)+50;
+ const ph=P.getBoundingClientRect().height,M=64,avail=innerHeight-ph-M,vTop=scrollY+M,vBot=scrollY+innerHeight-ph;
+ if(lo>=vTop&&hi<=vBot)return;
+ scrollTo({top:Math.max(0,hi-lo<=avail?lo-M-(avail-(hi-lo))/2:hi-(innerHeight-ph)+10),behavior:"smooth"})}
+const anc=(id,s=new Set)=>{N[id].pa.forEach(p=>{if(!s.has(p)){s.add(p);anc(p,s)}});return s};
+function tog(i){if(!i)return;if(done.has(i)){done.delete(i);if(strict)des(i).forEach(d=>done.delete(d))}else if(!lk(i))done.add(i);save();info();paint()}
+function paint(){
+ document.getElementById("sb").classList.toggle("on",strict);document.getElementById("sw").checked=strict;
+ const A=sel?anc(sel):new Set,B=sel?des(sel):new Set;
+ g.querySelectorAll(".n").forEach(e=>{const i=e.dataset.id,n=N[i];
+  e.setAttribute("class","n"+(view=="kart"?" kp":"")+(sel?(i==sel?" me":A.has(i)?" up":B.has(i)?" dn":" dim"):"")+(lk(i)&&i!=sel?" dim":"")+(!tf[n.ty]&&i!=sel?" ft":"")+(done.has(i)?" done":""))});
+ g.querySelectorAll(".e").forEach(e=>{const a=e.dataset.a,b=e.dataset.b;let c="e"+(view=="kart"?" kv":(e.dataset.x=="1"?" xh":""));
+  if(sel){const up=(A.has(a)||a==sel)&&(A.has(b)||b==sel),dn=(B.has(b)||b==sel)&&(B.has(a)||a==sel);c+=up?" up":dn?" dn":" dim"}
+  if(view=="niva"){if(lk(a)||lk(b))c="e dim";else if(done.has(a)&&done.has(b))c+=" done"}e.setAttribute("class",c)})}
+function info(){
+ if(!sel){PI.innerHTML=`<div class="tt">Ingen begrep valgt</div>Trykk på et begrep for å se forklaring, forkunnskaper og hva det åpner for.`;return}
+ const n=N[sel],bt=a=>[...a].sort(num).map(i=>`<button data-id="${i}">${N[i].nm}</button>`).join("")||"<i>ingen</i>",
+ al=[...anc(sel)].sort((a,b)=>N[a].h-N[b].h||num(a,b)),bl=lk(sel)?`<div>Låst. Fullfør først: ${bt([...fa(sel)].filter(a=>!done.has(a)&&N[a].pa.every(p=>done.has(p))))}</div>`:"";
+ PI.innerHTML=`<div class="r"><div class="tt" style="color:var(--c${n.h})">${n.id} ${n.nm} <span class="ty">${TG[n.ty]} ${TN[n.ty]} · ${n.tm}</span></div><label><input type="checkbox" id="ck" ${done.has(sel)?"checked":""} ${lk(sel)?"disabled":""}> Gjennomført</label></div><div>${n.ds}</div><div style="margin-top:4px"><span style="color:var(--up)">Trenger først:</span> ${bt(n.pa)}</div><div><span style="color:var(--dn)">Åpner for:</span> ${bt(n.ch)}</div>${al.length?`<details><summary>Alle forkunnskaper (${al.length})</summary>${bt(al)}</details>`:""}${bl}`}
+document.addEventListener("click",e=>{
+ if(e.target.closest("#zb,#sb,#pr,#fc,#dp,#lg,#pbar")||(e.target.closest("#p")&&!e.target.closest("button")))return;
+ const t=e.target.closest("[data-id]");sel=t?t.dataset.id:null;info();paint();if(sel)requestAnimationFrame(()=>reveal([sel,...N[sel].pa]))});
+PI.addEventListener("change",e=>{if(e.target.id=="ck")tog(sel)});
+document.getElementById("sw").addEventListener("change",e=>{strict=e.target.checked;try{localStorage.setItem("kt-mat1-strict",strict?"1":"0")}catch(x){}info();paint()});
+const setView=v=>{view=v;try{localStorage.setItem("kt-mat1-view",v)}catch(x){}render();wr.scrollIntoView({block:"start"})};
+document.getElementById("v1").addEventListener("click",()=>setView("niva"));
+document.getElementById("v2").addEventListener("click",()=>setView("kart"));
+document.getElementById("lg").addEventListener("click",e=>{const b=e.target.closest(".tc");if(!b)return;const t=b.dataset.t;if(Object.values(tf).filter(Boolean).length==1&&tf[t])return;tf[t]=tf[t]?0:1;b.classList.toggle("on",!!tf[t]);paint()});
+document.getElementById("zb").addEventListener("click",e=>{const k=e.target.dataset.z;if(k=="in")zoom(z*1.25);if(k=="out")zoom(z/1.25);if(k=="reset")zoom(z0);if(k=="fit")zoom(Math.min(1.5,(wr.clientWidth-16)/VW))});
+wr.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();zoom(z*(e.deltaY<0?1.1:1/1.1))}},{passive:false});
+document.addEventListener("keydown",e=>{if(e.code!="Space"||!sel)return;if(e.target.closest&&e.target.closest("button,input"))return;e.preventDefault();tog(sel)});
+render();
+
+const pr=document.getElementById("pr"),ti=document.getElementById("ti"),tw=document.getElementById("tw"),cr=document.getElementById("cr"),ta=document.getElementById("ta"),sgEl=document.getElementById("seg");
+sgEl.innerHTML=H.map((n,i)=>`<div class="sg" style="--cc:var(--c${i})"><span class="lg">${n}</span><span class="sh">${(n.match(/^Del \d/)||["Komp."])[0]}</span></div>`).join("");
+const Q=[];Object.keys(QA).forEach(id=>QA[id].forEach(([q,a])=>Q.push({id,h:"glmvedn".indexOf(id[0]),q,a,T:a.split(" ")})));
+let deck=[],cur=null,lock=false,prevH=-1,tm=0,hist=[],hp=-1,shuf=true,hid=false,rev=false;
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const same=(t,w)=>t.length==w.length&&[...w].every((c,k)=>c==t[k]);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextQ(){
+ if(hp<hist.length-1){hp++;showQ(hist[hp]);return}
+ let i;
+ if(shuf){if(!deck.length)deck=shuffle(Q.map((_,j)=>j));let k=deck.length-1;for(let j=deck.length-1;j>=0;j--)if(Q[deck[j]].h!=prevH){k=j;break}i=deck.splice(k,1)[0]}
+ else i=hp<0?0:(hist[hp]+1)%Q.length;
+ hist.push(i);hp=hist.length-1;showQ(i)}
+function prevQ(){clearTimeout(tm);if(hp>0){hp--;showQ(hist[hp])}ti.focus()}
+function showQ(i){
+ cur=Q[i];prevH=cur.h;lock=false;rev=false;ti.value="";ta.classList.toggle("hide",hid);
+ pr.style.setProperty("--cc","var(--c"+cur.h+")");
+ [...sgEl.children].forEach((e,i)=>e.classList.toggle("on",i==cur.h));
+ document.getElementById("tp").textContent=N[cur.id].nm;
+ const qa=document.getElementById("qq");qa.textContent="";const al=document.createElement("a");al.href="https://www.google.com/search?q="+encodeURIComponent(cur.q);al.target="_blank";al.rel="noopener noreferrer";al.title="Søk på Google i ny fane";al.textContent=cur.q.charAt(0).toUpperCase()+cur.q.slice(1)+(/[?.!]$/.test(cur.q)?"":"?");qa.appendChild(al);
+ draw()}
+function norm(v){
+ let w=v.replace(/\s+/g," ").replace(/^ /,"").split(" ");
+ if(w.length>cur.T.length)w=w.slice(0,cur.T.length);
+ w=w.map((x,i)=>x.slice(0,cur.T[i].length+10));
+ return w.join(" ")}
+function draw(){
+ const W=ti.value.split(" "),ci=W.length-1;let h="";
+ cur.T.forEach((tw_,i)=>{const tv=W[i],n=Math.max(tw_.length,tv?tv.length:0),bad=tv!==undefined&&i<ci&&!same(tv,tw_);
+  h+=`<span class="w${bad?" bd":""}">`;
+  for(let k=0;k<n;k++){const ch=k<tw_.length?(tv!==undefined&&k<tv.length?tv[k]:tw_[k]):tv[k],c=k>=tw_.length?"x":(tv===undefined||k>=tv.length)?"":tv[k]==tw_[k]?"c":"e";h+=`<i${c?` class="${c}"`:""}>${esc(ch)}</i>`}
+  h+="</span>"+(i<cur.T.length-1?" ":"")});
+ tw.innerHTML=h;caret()}
+function caret(){
+ const W=ti.value.split(" "),ci=W.length-1,ws=tw.children[ci];
+ if(!ws){cr.classList.add("off");return}
+ const ls=ws.children,k=W[ci].length,base=ta.getBoundingClientRect();let r,left;
+ if(k<ls.length){r=ls[k].getBoundingClientRect();left=r.left}else{r=ls[ls.length-1].getBoundingClientRect();left=r.right}
+ cr.classList.toggle("off",document.activeElement!==ti);
+ cr.style.left=(left-base.left-1)+"px";cr.style.top=(r.top-base.top)+"px";cr.style.height=r.height+"px";
+ cr.style.animation="none";void cr.offsetWidth;cr.style.animation=""}
+function fin(){const W=ti.value.split(" ");return W.length==cur.T.length&&W.every((x,i)=>same(x,cur.T[i]))}
+ti.addEventListener("input",()=>{
+ if(lock){ti.value=cur.T.join(" ");return}
+ const v=norm(ti.value);if(v!=ti.value)ti.value=v;draw();
+ if(fin()){lock=true;tm=setTimeout(nextQ,450)}});
+ti.addEventListener("keydown",e=>{
+ if(e.key=="Enter"&&hid&&!rev){rev=true;ta.classList.remove("hide")}
+ if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Home","End","Enter"].includes(e.key))e.preventDefault()});
+["paste","drop","cut"].forEach(t=>ti.addEventListener(t,e=>e.preventDefault()));
+["select","click","focus"].forEach(t=>ti.addEventListener(t,()=>{const n=ti.value.length;ti.setSelectionRange(n,n);caret()}));
+ti.addEventListener("blur",()=>cr.classList.add("off"));
+function openPr(){pr.classList.add("on");document.body.style.overflow="hidden";deck=[];hist=[];hp=-1;prevH=-1;nextQ();ti.focus()}
+function closePr(){pr.classList.remove("on");document.body.style.overflow="";clearTimeout(tm);lock=true}
+function skip(){clearTimeout(tm);nextQ();ti.focus()}
+document.getElementById("px").addEventListener("click",closePr);
+document.getElementById("sk").addEventListener("click",skip);
+document.getElementById("bk").addEventListener("click",prevQ);
+const sf=document.getElementById("sf"),hd=document.getElementById("hd");
+sf.addEventListener("click",()=>{shuf=!shuf;sf.classList.toggle("on",shuf);sf.setAttribute("aria-pressed",shuf);ti.focus()});
+hd.addEventListener("click",()=>{hid=!hid;hd.classList.toggle("on",hid);hd.setAttribute("aria-pressed",hid);ta.classList.toggle("hide",hid&&!rev);ti.focus()});
+pr.addEventListener("mousedown",e=>{if(!e.target.closest("button,a")){e.preventDefault();ti.focus()}});
+document.addEventListener("keydown",e=>{
+ if(!pr.classList.contains("on"))return;
+ if(e.key=="Escape"){closePr();return}
+ if(e.key=="Tab"){e.preventDefault();e.shiftKey?prevQ():skip();return}
+ if(document.activeElement!==ti&&!e.target.closest("button"))ti.focus()});
+addEventListener("resize",()=>{if(pr.classList.contains("on"))caret()});
+P.addEventListener("click",e=>{if(e.target.closest("#pb"))openPr()});
+zoom(z0);info();paint();
+</script><script>const ISQ=[];
+(()=>{const fc=document.getElementById("fc"),$=i=>document.getElementById(i),SZ=[0,0,16,14,12.5,11,10,9,8.5],MX=[0,0,420,280,190,140,105,85,70];
+const IS=ISQ.map(([id,q,a])=>({id,h:"glmvedn".indexOf(id[0]),q,a}));
+let n=4,xc=1,only=false,cats=[1,1,1,1,1,1],dk=[],fq=null,left=0,st="idle",pv=-1,ok=0,tot=0,cards=[],tk=0;
+const tr=a=>{const m=MX[n];return a.length>m?a.slice(0,m-1).trimEnd()+"…":a},all=()=>Q.concat(IS);
+const seg=$("fseg");seg.innerHTML=H.map((t,i)=>`<div class="sg sel" data-i="${i}" style="--cc:var(--c${i})"><span class="lg">${t}</span><span class="sh">${(t.match(/^Del \d/)||["Komp."])[0]}</span></div>`).join("");
+function nextF(){tk++;const pool=(only?IS:all()).filter(e=>cats[e.h]),g=$("fgrid");
+ $("fqq").classList.remove("gone");
+ if(!pool.length){g.innerHTML="";$("fqq").textContent="Ingen begreper i utvalget. Slå på flere deler.";$("ftp").textContent="";st="idle";return}
+ if(!dk.length)dk=shuffle(pool.map((_,i)=>i));
+ let k=dk.length-1;for(let j=k;j>=0;j--)if(pool[dk[j]].h!=pv){k=j;break}
+ fq=pool[dk.splice(k,1)[0]];pv=fq.h;left=xc+1;st="play";
+ const need=n*n-1,seen=new Set([tr(fq.a)]),ds=[];
+ const add=src=>{for(const e of shuffle(src.slice())){if(ds.length>=need)break;if(e.q==fq.q||e.a==fq.a)continue;const t=tr(e.a);if(seen.has(t))continue;seen.add(t);ds.push(e)}};
+ add(only?IS:all());if(ds.length<need)add(all());
+ cards=shuffle([{a:fq.a,ok:1},...ds.map(e=>({a:e.a,ok:0}))]);
+ fc.style.setProperty("--cc","var(--c"+fq.h+")");
+ [...seg.children].forEach((e,i)=>{e.classList.toggle("sel",!!cats[i]);e.classList.toggle("on",i==fq.h)});
+ $("ftp").textContent=N[fq.id].nm;
+ const qa=$("fqq");qa.textContent="";const al=document.createElement("a");al.href="https://www.google.com/search?q="+encodeURIComponent(fq.q);al.target="_blank";al.rel="noopener noreferrer";al.title="Søk på Google i ny fane";al.textContent=fq.q.charAt(0).toUpperCase()+fq.q.slice(1)+(/[?.!]$/.test(fq.q)?"":"?");qa.appendChild(al);
+ g.style.gridTemplateColumns=g.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;g.style.fontSize=SZ[n]+"px";g.style.animation="none";void g.offsetWidth;g.style.animation="";
+ g.innerHTML=cards.map((c,i)=>`<div class="fcd" data-i="${i}" title="${esc(c.a).replace(/"/g,"&quot;")}"><span>${esc(tr(c.a))}</span></div>`).join("");fit();info2()}
+function fit(){let mn=34;const cs_=[...$("fgrid").children];cs_.forEach(c=>{const s=c.firstChild,cs=getComputedStyle(c),W=c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),T=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);let lo=5,hi=Math.min(34,T);while(hi-lo>.5){const m=(lo+hi)/2;c.style.fontSize=m+"px";if(s.offsetHeight<=T&&s.scrollWidth<=W)lo=m;else hi=m}mn=Math.min(mn,lo)});cs_.forEach(c=>c.style.fontSize=mn+"px")}
+addEventListener("resize",()=>{if(fc.classList.contains("on"))fit()});
+function info2(){$("fn").textContent=n+"×"+n;$("fs").textContent=`Forsøk igjen: ${left} · Riktig ${ok}/${tot}`;
+ [...document.querySelectorAll("#fctl [data-x]")].forEach(b=>b.classList.toggle("on",+b.dataset.x==xc));$("fo").classList.toggle("on",only)}
+function nextLater(){const t=tk;setTimeout(()=>{if(t==tk&&fc.classList.contains("on"))nextF()},220)}
+$("fgrid").addEventListener("click",e=>{const c=e.target.closest(".fcd");if(!c||st!="play"||c.classList.contains("bad"))return;e.stopPropagation();
+ const d=cards[c.dataset.i];
+ if(d.ok){st="busy";ok++;tot++;c.classList.add("good");info2();setTimeout(()=>c.classList.add("gone"),90);nextLater();return}
+ c.classList.add("bad");left--;info2();
+ if(left<=0){st="busy";tot++;info2();[...$("fgrid").children].forEach(x=>{if(cards[x.dataset.i].ok)x.classList.add("good");else if(!x.classList.contains("bad"))x.classList.add("fade")});setTimeout(()=>{if(st=="busy")st="wait"},150)}});
+function cont(){if(st!="wait")return;st="busy";$("fqq").classList.add("gone");const g=$("fgrid").querySelector(".good");if(g)g.classList.add("gone");nextLater()}
+fc.addEventListener("click",e=>{if(e.button==0&&!e.target.closest("button,.sg,#fctl"))cont()});
+document.addEventListener("keydown",e=>{if(!fc.classList.contains("on"))return;
+ if(e.code=="Space")e.stopImmediatePropagation();
+ if(e.key=="Escape"){closeF();return}
+ if(e.target.closest&&e.target.closest("button"))return;
+ if((e.key=="Enter"||e.code=="Space")&&!e.repeat){e.preventDefault();cont()}},true);
+seg.addEventListener("click",e=>{const s=e.target.closest(".sg");if(!s)return;const i=+s.dataset.i;if(cats[i]&&cats.filter(Boolean).length==1)return;cats[i]=cats[i]?0:1;dk=[];nextF()});
+$("fctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id=="fdn")n=Math.max(2,n-1);else if(b.id=="fup")n=Math.min(8,n+1);else if(b.dataset.x)xc=+b.dataset.x;else if(b.id=="fo"){only=!only;dk=[]}
+ b.blur();nextF()});
+function openF(){fc.classList.add("on");document.body.style.overflow="hidden";dk=[];pv=-1;ok=0;tot=0;nextF()}
+function closeF(){tk++;st="idle";fc.classList.remove("on");document.body.style.overflow=""}
+$("fx").addEventListener("click",closeF);
+P.addEventListener("click",e=>{if(e.target.closest("#fb"))openF()});
+})();</script>
+<script>(()=>{const dp=document.getElementById("dp"),$=i=>document.getElementById(i),seg=$("dseg");
+const DEF=/^hva (er|menes med|betyr) /i,NO=/forskjell|argument|innvending|styrke|svakhet|likheter|stegene|vurdering|utfordring|eksempel|ulike|hovedposisjon|begrunnelse|vanlige|sentrale|kritikk|motivasjon|konsekvens|finnes|bidra/i;
+let on=[1,1,1,1,1,1],im=1;
+const E=[];Q.forEach(e=>E.push({id:e.id,h:e.h,q:e.q,a:e.a,d:DEF.test(e.q)&&!NO.test(e.q)}));
+ISQ.forEach(([id,q,a])=>E.push({id,h:"glmvedn".indexOf(id[0]),q,a,d:1,is:q.startsWith("hvem")?"filosof":"idé"}));
+seg.innerHTML=H.map((t,i)=>`<div class="sg sel" data-i="${i}" style="--cc:var(--c${i})"><span class="lg">${t}</span><span class="sh">${(t.match(/^Del \d/)||["Komp."])[0]}</span></div>`).join("");
+function render(){const s=$("dsr").value.trim().toLowerCase();let c=0,o="";
+ [...seg.children].forEach((e,i)=>e.classList.toggle("sel",!!on[i]));
+ for(let h=0;h<6;h++){if(!on[h])continue;let sb="";
+  L.filter(n=>n.h==h).forEach(n=>{const it=E.filter(e=>e.id==n.id&&(im==0?!e.is:im==2?!!e.is:true)&&(!s||(e.q+" "+e.a).toLowerCase().includes(s)));if(!it.length)return;c+=it.length;
+   sb+=`<div class="dsb"><h3>${esc(n.nm)}</h3>${it.map(e=>`<div class="di"><div class="dq"><a href="https://www.google.com/search?q=${encodeURIComponent(e.q)}" target="_blank" rel="noopener noreferrer" title="Søk på Google i ny fane">${esc(e.q.charAt(0).toUpperCase()+e.q.slice(1))}${/[?.!]$/.test(e.q)?"":"?"}</a>${e.is?`<span class="dg">${e.is}</span>`:""}</div><div class="da">${esc(e.a)}</div></div>`).join("")}</div>`});
+  if(sb)o+=`<section class="dpt" style="--cc:var(--c${h})"><h2>${esc(H[h])}</h2>${sb}</section>`}
+ $("dls").innerHTML=o||`<p style="text-align:center;color:var(--mut);margin-top:30px">Ingen treff.</p>`;$("dct").textContent=c+" oppføringer"}
+seg.addEventListener("click",e=>{const s=e.target.closest(".sg");if(!s)return;const i=+s.dataset.i;if(on[i]&&on.filter(Boolean).length==1)return;on[i]=on[i]?0:1;render()});
+$("di2").addEventListener("click",e=>{im=(im+1)%3;e.target.textContent=im==2?"Kun idéer og filosofer":"Idéer og filosofer";e.target.classList.toggle("on",im>0);e.target.blur();render()});
+$("dsr").addEventListener("input",render);
+function openD(){dp.classList.add("on");document.body.style.overflow="hidden";dp.scrollTop=0;render()}
+function closeD(){dp.classList.remove("on");document.body.style.overflow=""}
+$("dx").addEventListener("click",closeD);
+document.addEventListener("keydown",e=>{if(!dp.classList.contains("on"))return;if(e.key=="Escape"){closeD();return}if(e.code=="Space"&&e.target.tagName!="INPUT")e.stopImmediatePropagation()},true);
+P.addEventListener("click",e=>{if(e.target.closest("#df"))openD()});
+})();</script>
+</body></html>
