@@ -25,4 +25,4 @@ print("Rank B: ", B.rank())
 print("Rank C: ", C.rank())
 
 
-# => SVAR PÅ OPPGAVE 5 ER: Svar alternativ nr. 5
+# * => SVAR PÅ OPPGAVE 5 ER: Svar alternativ nr. 5
