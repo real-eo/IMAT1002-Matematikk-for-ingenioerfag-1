@@ -20,7 +20,7 @@ sol = simplify(f.diff())
 for alt in altsA:
     print(sol.equals(alt))
     
-# * =>  SVAR PÅ OPPGAVE 10a ER: Svar alternativ nr. 2 
+# * =>  SVAR PÅ OPPGAVE 11a ER: Svar alternativ nr. 2 
 df = [alt for alt in altsA if sol.equals(alt)][0]
 
 
@@ -38,5 +38,5 @@ altsB = [
 for alt in altsB:
     print(alt.equals(0))
 
-# * =>  SVAR PÅ OPPGAVE 10b ER: Svar alternativ nr. 4
+# * =>  SVAR PÅ OPPGAVE 11b ER: Svar alternativ nr. 4
     
