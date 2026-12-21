@@ -8,3 +8,6 @@ A = Matrix([
 ])
 
 pprint(A.inv())
+
+print("Nullrom:", A.nullspace())        # Only non-trivial vectors get's returned when calling Matrix.nullspace()
+
