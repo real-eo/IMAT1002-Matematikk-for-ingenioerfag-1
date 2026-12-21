@@ -1,4 +1,4 @@
-from sympy import sympify
+from sympy import sympify, simplify
 
 
 # Example:
@@ -7,9 +7,13 @@ from sympy import sympify
 #   r3 = [-1, -2, 2, -1]
 
 def rowOp(target, source, scalar, self_operator='*'):
-    if target is source:    target[:] = [
-                 (sympify(tar) / sympify(scalar)) if self_operator == "/"   # Self-divide if operator specified as "/" 
-            else (sympify(tar) * sympify(scalar))                           # else self-multipy (scale) 
+    if target is source:    
+        target[:] = [
+                 simplify((sympify(tar) / sympify(scalar))) if self_operator == "/"     # Self-divide if operator specified 
+            else simplify(sympify(tar) * sympify(scalar))                               # as "/", else self-multipy (scale) 
         for tar in target]
-    else:                   target[:] = [sympify(tar) + sympify(scalar)*sympify(src) for tar, src in zip(target, source)]
+    else:                   
+        target[:] = [
+            simplify(sympify(tar) + sympify(scalar)*sympify(src)) 
+        for tar, src in zip(target, source)]
     return target
